@@ -1,0 +1,39 @@
+name: enterprise-net-labbs
+hosts:
+  - name: web-server
+    base_box:
+      image: debian-12-x86_64
+      mgmt_user: ubuntu
+    flavor: standard.medium
+  - name: db-server
+    base_box:
+      image: debian-12-x86_64
+      mgmt_user: ubuntu
+    flavor: standard.medium
+routers:
+  - name: edge-router
+    base_box:
+      image: "Image Sample Routers"
+      mgmt_user: ubuntu
+    flavor: standard.small
+networks:
+  - name: dmz-net
+    cidr: 10.10.1.0/24
+    accessible_by_user: true
+    hidden: false
+net_mappings:
+  - host: web-server
+    network: dmz-net
+    ip: 10.10.1.10
+  - host: db-server
+    network: dmz-net
+    ip: 10.10.1.20
+router_mappings:
+  - router: edge-router
+    network: dmz-net
+    ip: 10.10.1.1
+groups:
+  - name: target-servers
+    nodes:
+      - web-server
+      - db-server
